@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المركبات الأيونية والتساهمية | رحلة تعلم تفاعلية</title>
+    <!-- استدعاء خط Cairo للغة العربية لوضوح وجمال القراءة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        },
+                        ionic: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                        },
+                        covalent: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                            700: '#be123c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        /* تأثير قلب البطاقة ثلاثي الأبعاد */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        /* حركات المحاكاة */
+        @keyframes pulse-glow {
+            0%, 100% { filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.8)); }
+            50% { filter: drop-shadow(0 0 22px rgba(250, 204, 21, 1)); }
+        }
+        .bulb-on {
+            animation: pulse-glow 1.5s infinite;
+        }
+        @keyframes floatIon {
+            0% { transform: translate(0, 0); }
+            50% { transform: translate(var(--tx), var(--ty)); }
+            100% { transform: translate(0, 0); }
+        }
+        .ion-moving {
+            animation: floatIon 2.2s ease-in-out infinite;
+        }
+        @keyframes electronTransfer {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            50% { transform: translate(-85px, -30px) scale(1.4); opacity: 1; }
+            100% { transform: translate(-170px, 0) scale(1); opacity: 1; }
+        }
+        .electron-anim {
+            animation: electronTransfer 1.2s ease-in-out forwards;
+        }
+        /* شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- ترويسة رسمية أنيقة في أعلى الصفحة بالوسط -->
+    <div class="bg-gradient-to-l from-slate-900 via-indigo-950 to-slate-900 text-white border-b border-indigo-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 text-center">
+            <h2 class="text-base sm:text-xl font-extrabold tracking-wide text-amber-300 drop-shadow-sm">
+                متوسطة ميثم التمار للبنين
+            </h2>
+            <div class="mt-1.5 flex flex-wrap justify-center items-center gap-x-6 gap-y-1 text-xs sm:text-sm font-semibold text-indigo-100">
+                <span>مدرس المادة: <strong class="text-white">الأستاذ محمد تقي</strong></span>
+                <span class="hidden sm:inline text-indigo-400">•</span>
+                <span>مدير المدرسة: <strong class="text-white">الأستاذ ميثاق رحيم</strong></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- شريط التنقل العلوي -->
+    <header class="bg-white shadow-sm sticky top-0 z-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap justify-between items-center py-3 gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 flex items-center justify-center text-white font-extrabold text-xl shadow-md">
+                        ك
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-extrabold text-slate-800 leading-tight">المركبات الأيونية والتساهمية</h1>
+                        <p class="text-xs text-slate-500 font-semibold">الدرس الأول • الصفحات (24 - 28)</p>
+                    </div>
+                </div>
+                
+                <!-- أزرار التنقل بين الأقسام الرئيسية -->
+                <nav class="flex flex-wrap gap-1 sm:gap-2" id="main-nav">
+                    <button onclick="switchSection('explain')" data-nav="explain" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-indigo-600 text-white shadow-sm">
+                        📖 الشرح المبسط
+                    </button>
+                    <button onclick="switchSection('sim')" data-nav="sim" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:bg-slate-100">
+                        🧪 المحاكاة التفاعلية
+                    </button>
+                    <button onclick="switchSection('cards')" data-nav="cards" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:bg-slate-100">
+                        🗂️ بطاقات المراجعة
+                    </button>
+                    <button onclick="switchSection('quiz')" data-nav="quiz" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:bg-slate-100">
+                        🎯 أسئلة متدرجة
+                    </button>
+                    <button onclick="switchSection('exam')" data-nav="exam" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:bg-slate-100">
+                        📝 الاختبار النهائي
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ================= القسم 1: الشرح المبسط ================= -->
+        <section id="sec-explain" class="page-section fade-in space-y-6">
+            <!-- ترحيب وملخص سريع -->
+            <div class="bg-gradient-to-l from-indigo-600 via-indigo-700 to-purple-700 rounded-3xl p-6 sm:p-8 text-white shadow-lg">
+                <div class="max-w-3xl">
+                    <span class="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-bold mb-3">الوحدة الثانية • الدرس 1</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-3">كيف نميز بين المركبات الأيونية والتساهمية؟</h2>
+                    <p class="text-indigo-100 leading-relaxed text-sm sm:text-base">
+                        تتكون المركبات من اتحاد الأيونات أو الجزيئات مع بعضها، وصُنفت الملايين من المركبات اعتماداً على نوع الرابطة الكيميائية التي تربط بين ذراتها، وتؤدي إلكترونات التكافؤ الدور الرئيسي في تحديد نوع المركب.
+                    </p>
+                </div>
+            </div>
+
+            <!-- تبويبات الشرح -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="flex flex-wrap border-b border-slate-200 bg-slate-50 p-2 gap-2">
+                    <button onclick="switchExplainTab('intro')" data-tab="intro" class="exp-tab px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-white text-indigo-700 shadow-sm border border-slate-200">
+                        1. المقدمة وإلكترونات التكافؤ
+                    </button>
+                    <button onclick="switchExplainTab('ionic')" data-tab="ionic" class="exp-tab px-4 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-600 hover:bg-white/60">
+                        2. المركبات الأيونية وخواصها
+                    </button>
+                    <button onclick="switchExplainTab('covalent')" data-tab="covalent" class="exp-tab px-4 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-600 hover:bg-white/60">
+                        3. المركبات التساهمية وخواصها
+                    </button>
+                    <button onclick="switchExplainTab('compare')" data-tab="compare" class="exp-tab px-4 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-600 hover:bg-white/60">
+                        4. مقارنة سريعة (الجدول 2-3)
+                    </button>
+                </div>
+
+                <!-- محتوى التبويب 1: المقدمة -->
+                <div id="tab-intro" class="exp-content p-6 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-indigo-50 rounded-2xl p-5 border border-indigo-100">
+                            <h3 class="text-lg font-extrabold text-indigo-900 mb-3 flex items-center gap-2">
+                                <span>💡</span> الفكرة الرئيسة
+                            </h3>
+                            <p class="text-slate-700 leading-relaxed text-sm sm:text-base">
+                                تتكون المركبات من اتحاد الأيونات أو الجزيئات مع بعضها، وصنفت الملايين من المركبات اعتماداً على <strong>نوع الرابطة الكيميائية</strong> التي تربط بين ذراتها.
+                            </p>
+                        </div>
+                        <div class="bg-emerald-50 rounded-2xl p-5 border border-emerald-100">
+                            <h3 class="text-lg font-extrabold text-emerald-900 mb-3 flex items-center gap-2">
+                                <span>🎯</span> نتاجات التعلم
+                            </h3>
+                            <ul class="space-y-2 text-slate-700 text-sm sm:text-base list-disc list-inside">
+                                <li>أتعرف خصائص المركبات التساهمية والمركبات الأيونية.</li>
+                                <li>أصنف المركبات إلى أيونية أو تساهمية بالاعتماد على خصائصها.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50 rounded-2xl p-6 border border-amber-200">
+                        <h3 class="text-lg font-extrabold text-amber-900 mb-2">كيف يمكن التمييز بين المركبات؟</h3>
+                        <p class="text-slate-700 leading-relaxed text-sm sm:text-base mb-3">
+                            صُنفت المركبات اعتماداً على نوع <strong>الرابطة الكيميائية</strong> فيها، وهي القوة التي تربط ذرتين أو أكثر لتكوين جزيئات عناصر أو مركبات.
+                        </p>
+                        <div class="bg-white rounded-xl p-4 border border-amber-100 flex items-start gap-3">
+                            <span class="text-2xl">⚛️</span>
+                            <div>
+                                <h4 class="font-bold text-slate-800 mb-1">دور إلكترونات التكافؤ</h4>
+                                <p class="text-slate-600 text-sm leading-relaxed">
+                                    هي <strong>إلكترونات الغلاف الخارجي للذرة</strong> التي تفقدها أو تكتسبها أو تساهم بها، وهي المسؤولة عن الترابط بين الذرات وتحدد ما إذا كان المركب المتكون <strong>أيونياً</strong> أو <strong>تساهمياً</strong>.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-base font-bold text-slate-800 mb-3">المفردات الأساسية للدرس:</h3>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-4 py-2 bg-emerald-100 text-emerald-800 rounded-xl font-bold text-sm">المركبات الأيونية (Ionic Compounds)</span>
+                            <span class="px-4 py-2 bg-indigo-100 text-indigo-800 rounded-xl font-bold text-sm">الشبكة البلورية (Crystal Lattice)</span>
+                            <span class="px-4 py-2 bg-rose-100 text-rose-800 rounded-xl font-bold text-sm">المركبات التساهمية (Covalent Compounds)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- محتوى التبويب 2: المركبات الأيونية -->
+                <div id="tab-ionic" class="exp-content hidden p-6 space-y-6">
+                    <div class="bg-emerald-50 rounded-2xl p-5 border border-emerald-200">
+                        <h3 class="text-xl font-extrabold text-emerald-900 mb-2">كيف تتكون المركبات الأيونية؟</h3>
+                        <p class="text-slate-700 leading-relaxed text-sm sm:text-base">
+                            تُنتج المركبات الأيونية من <strong>قوى تجاذب قوية بين أيونات ذات شحنات مختلفة</strong>. وتتكون بتفاعل <span class="font-bold text-indigo-700">فلز</span> (تفقد ذراته إلكترونات من غلافها الخارجي فتتحول إلى أيونات موجبة) مع <span class="font-bold text-emerald-700">لافلز</span> (تكتسب ذراته الإلكترونات في غلافها الخارجي لتصبح أيونات سالبة).
+                            <br><strong>المثال الشائع:</strong> كلوريد الصوديوم (ملح الطعام) <span dir="ltr" class="font-mono font-bold bg-white px-2 py-0.5 rounded border border-emerald-200">NaCl</span>.
+                        </p>
+                    </div>
+
+                    <!-- خواص المركبات الأيونية -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:border-emerald-300 transition-colors">
+                            <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold mb-3">1</div>
+                            <h4 class="font-extrabold text-slate-800 mb-2">قابلية التفتت عند الطرق والسحب (الهشاشة)</h4>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                مواد صلبة قابلة للتفتت عند طرقها أو في درجات الحرارة العالية؛ لأن الأيونات تترتب في شكل ثلاثي الأبعاد يُدعى <strong>الشبكة البلورية (Crystal Lattice)</strong>. عند الطرق يتغير ترتيب الأيونات فتصطف الشحنات المتشابهة بشكل متقابل فتتنافر مسببة تفكك البلورة.
+                            </p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:border-emerald-300 transition-colors">
+                            <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold mb-3">2</div>
+                            <h4 class="font-extrabold text-slate-800 mb-2">درجات انصهار وغليان مرتفعة</h4>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                معظم المركبات الأيونية تكون صلبة عند درجة حرارة الغرفة وذات درجة انصهار وغليان مرتفعة، ويرجع السبب إلى <strong>الترابط الأيوني القوي</strong> الذي يربط الأيونات ببعضها.
+                            </p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:border-emerald-300 transition-colors">
+                            <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold mb-3">3</div>
+                            <h4 class="font-extrabold text-slate-800 mb-2">قابلية الذوبان والتوصيل الكهربائي</h4>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                تذوب بسهولة في الماء فتجذب جزيئات الماء الأيونات وتباعد بينها. <strong>المحلول يوصل الكهرباء</strong> لأن الأيونات المشحونة تتحرك بحرية وتنجذب للأقطاب المخالفة. أما المركب الأيوني غير الذائب (الصلب) <strong>فلا يوصل التيار الكهربائي</strong>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- الجدول (2-1) -->
+                    <div class="space-y-2">
+                        <h4 class="font-extrabold text-slate-800 text-base">الجدول (2-1): أمثلة لبعض المركبات الأيونية</h4>
+                        <div class="overflow-x-auto rounded-2xl border border-emerald-200 shadow-sm">
+                            <table class="w-full text-right text-sm">
+                                <thead class="bg-emerald-600 text-white">
+                                    <tr>
+                                        <th class="py-3 px-4 font-bold">اسم المركب</th>
+                                        <th class="py-3 px-4 font-bold text-center">الصيغة</th>
+                                        <th class="py-3 px-4 font-bold text-center">الأيون الموجب (الكتيون)</th>
+                                        <th class="py-3 px-4 font-bold text-center">الأيون السالب (الأنيون)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-emerald-100 bg-white">
+                                    <tr class="hover:bg-emerald-50">
+                                        <td class="py-3 px-4 font-semibold">هيدروكسيد الصوديوم</td>
+                                        <td class="py-3 px-4 text-center font-mono font-bold" dir="ltr">NaOH</td>
+                                        <td class="py-3 px-4 text-center font-mono text-indigo-600 font-bold" dir="ltr">Na<sup>+</sup></td>
+                                        <td class="py-3 px-4 text-center font-mono text-emerald-600 font-bold" dir="ltr">OH<sup>-</sup></td>
+                                    </tr>
+                                    <tr class="hover:bg-emerald-50">
+                                        <td class="py-3 px-4 font-semibold">هيدروكسيد الكالسيوم</td>
+                                        <td class="py-3 px-4 text-center font-mono font-bold" dir="ltr">Ca(OH)<sub>2</sub></td>
+                                        <td class="py-3 px-4 text-center font-mono text-indigo-600 font-bold" dir="ltr">Ca<sup>2+</sup></td>
+                                        <td class="py-3 px-4 text-center font-mono text-emerald-600 font-bold" dir="ltr">OH<sup>-</sup></td>
+                                    </tr>
+                                    <tr class="hover:bg-emerald-50">
+                                        <td class="py-3 px-4 font-semibold">أوكسيد المغنيسيوم</td>
+                                        <td class="py-3 px-4 text-center font-mono font-bold" dir="ltr">MgO</td>
+                                        <td class="py-3 px-4 text-center font-mono text-indigo-600 font-bold" dir="ltr">Mg<sup>2+</sup></td>
+                                        <td class="py-3 px-4 text-center font-mono text-emerald-600 font-bold" dir="ltr">O<sup>2-</sup></td>
+                                    </tr>
+                                    <tr class="hover:bg-emerald-50">
+                                        <td class="py-3 px-4 font-semibold">نترات الكالسيوم</td>
+                                        <td class="py-3 px-4 text-center font-mono font-bold" dir="ltr">Ca(NO<sub>3</sub>)<sub>2</sub></td>
+                                        <td class="py-3 px-4 text-center font-mono text-indigo-600 font-bold" dir="ltr">Ca<sup>2+</sup></td>
+                                        <td class="py-3 px-4 text-center font-mono text-emerald-600 font-bold" dir="ltr">NO<sub>3</sub><sup>-</sup></td>
+                                    </tr>
+                                    <tr class="hover:bg-emerald-50">
+                                        <td class="py-3 px-4 font-semibold">كاربونات الأمونيوم</td>
+                                        <td class="py-3 px-4 text-center font-mono font-bold" dir="ltr">(NH<sub>4</sub>)<sub>2</sub>CO<sub>3</sub></td>
+                                        <td class="py-3 px-4 text-center font-mono text-indigo-600 font-bold" dir="ltr">NH<sub>4</sub><sup>+</sup></td>
+                                        <td class="py-3 px-4 text-center font-mono text-emerald-600 font-bold" dir="ltr">CO<sub>3</sub><sup>2-</sup></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- محتوى التبويب 3: المركبات التساهمية -->
+                <div id="tab-covalent" class="exp-content hidden p-6 space-y-6">
+                    <div class="bg-rose-50 rounded-2xl p-5 border border-rose-200">
+                        <h3 class="text-xl font-extrabold text-rose-900 mb-2">كيف تتكون المركبات التساهمية؟</h3>
+                        <p class="text-slate-700 leading-relaxed text-sm sm:text-base mb-3">
+                            الذرات التي ليس لها القابلية على فقدان أو اكتساب الإلكترونات تميل إلى <strong>المشاركة في إلكترونات التكافؤ</strong> وتكوين رابطة تساهمية؛ بحيث يكون الغلاف الخارجي لكليهما ممتلئاً (أكثر استقراراً)، وهي تتكون من <strong>ذرات وجزيئات</strong> وليس أيونات كما في المركبات الأيونية.
+                        </p>
+                        <div class="bg-white rounded-xl p-4 border border-rose-100 text-sm text-slate-700">
+                            <strong>الجزيئات ثنائية الذرة:</strong> أبسط الجزيئات المكونة من ذرتين مترابطتين، مثل جزيء الهيدروجين (<span dir="ltr" class="font-mono font-bold">H<sub>2</sub></span>)، والأوكسجين (<span dir="ltr" class="font-mono font-bold">O<sub>2</sub></span>)، والنتروجين (<span dir="ltr" class="font-mono font-bold">N<sub>2</sub></span>)، والهالوجينات: الفلور (<span dir="ltr" class="font-mono font-bold">F<sub>2</sub></span>)، البروم (<span dir="ltr" class="font-mono font-bold">Br<sub>2</sub></span>)، الكلور (<span dir="ltr" class="font-mono font-bold">Cl<sub>2</sub></span>)، اليود (<span dir="ltr" class="font-mono font-bold">I<sub>2</sub></span>).
+                        </div>
+                    </div>
+
+                    <!-- خواص المركبات التساهمية -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:border-rose-300 transition-colors">
+                            <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center font-extrabold mb-3">1</div>
+                            <h4 class="font-extrabold text-slate-800 mb-2">قابلية ذوبان ضعيفة</h4>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                توجد بحالات المادة الثلاث (الصلبة، السائلة، الغازية). الكثير منها لا يذوب في الماء مثل <strong>زيت الزيتون</strong>، وبعض الغازات مثل <span dir="ltr" class="font-mono">CO<sub>2</sub></span> في المشروبات الغازية تخرج فقاعاتها؛ لأن <strong>التجاذب بين جزيئات الماء أكبر بكثير من جذبها لجزيئات معظم المركبات التساهمية</strong>.
+                            </p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:border-rose-300 transition-colors">
+                            <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center font-extrabold mb-3">2</div>
+                            <h4 class="font-extrabold text-slate-800 mb-2">درجات انصهار وغليان منخفضة</h4>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                أدنى بكثير من المركبات الأيونية، وعادة سوائل أو غازات عند درجة الحرارة الاعتيادية وقابلة للتفتت في الحالة الصلبة؛ لأن قوى الترابط ضمن الجزيء قوية لكن <strong>القوى بين الجزيئات (مثل قوى فاندرفالز والروابط الهيدروجينية) ضعيفة</strong> فتحتاج لحرارة أقل للتغلب عليها.
+                            </p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:border-rose-300 transition-colors">
+                            <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center font-extrabold mb-3">3</div>
+                            <h4 class="font-extrabold text-slate-800 mb-2">التوصيل الكهربائي</h4>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                بعضها يذوب في الماء مكوناً <strong>جزيئات غير مشحونة</strong> مثل السكر، لذلك لا يمكن لمحلول السكر توصيل الكهرباء (لا يتوهج المصباح لأنه لا يكون أيونات).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- حقيقة علمية -->
+                    <div class="bg-sky-50 border-r-4 border-sky-500 rounded-xl p-4 flex items-start gap-3">
+                        <span class="text-2xl">🔬</span>
+                        <div>
+                            <h4 class="font-extrabold text-sky-900 mb-1">حقيقة علمية:</h4>
+                            <p class="text-sky-800 text-sm leading-relaxed">
+                                هناك مركبات تساهمية <strong>كبعض الأحماض</strong> تكون أيونات عند إذابتها في الماء، وهذه المحاليل لها القابلية على التوصيل الكهربائي كالمحاليل الأيونية.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- الجدول (2-2) -->
+                    <div class="space-y-2">
+                        <h4 class="font-extrabold text-slate-800 text-base">الجدول (2-2): أمثلة لبعض المركبات التساهمية</h4>
+                        <div class="overflow-x-auto rounded-2xl border border-rose-200 shadow-sm">
+                            <table class="w-full text-right text-sm">
+                                <thead class="bg-rose-600 text-white">
+                                    <tr>
+                                        <th class="py-3 px-4 font-bold">اسم المركب</th>
+                                        <th class="py-3 px-4 font-bold text-center">الصيغة</th>
+                                        <th class="py-3 px-4 font-bold">اسم المركب</th>
+                                        <th class="py-3 px-4 font-bold text-center">الصيغة</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-rose-100 bg-white">
+                                    <tr class="hover:bg-rose-50">
+                                        <td class="py-3 px-4 font-semibold">الأمونيا</td>
+                                        <td class="py-3 px-4 text-center font-mono font-bold" dir="ltr">NH<sub>3</sub></td>
+                                        <td class="py-3 px-4 font-semibold">الميثان</td>
+                                        <td class="py-3 px-4 text-center font-mono font-bold" dir="ltr">CH<sub>4</sub></td>
+                                    </tr>
+                                    <tr class="hover:bg-rose-50">
+                                        <td class="py-3 px-4 font-semibold">ثنائي أوكسيد الكاربون</td>
+                                        <td class="py-3 px-4 text-center font-mono font-bold" dir="ltr">CO<sub>2</sub></td>
+                                        <td class="py-3 px-4 font-semibold">ثنائي أوكسيد النتروجين</td>
+                                        <td class="py-3 px-4 text-center font-mono font-bold" dir="ltr">NO<sub>2</sub></td>
+                                    </tr>
+                                    <tr class="hover:bg-rose-50">
+                                        <td class="py-3 px-4 font-semibold">أول أوكسيد الكاربون</td>
+                                        <td class="py-3 px-4 text-center font-mono font-bold" dir="ltr">CO</td>
+                                        <td class="py-3 px-4 font-semibold">ثنائي أوكسيد الكبريت</td>
+                                        <td class="py-3 px-4 text-center font-mono font-bold" dir="ltr">SO<sub>2</sub></td>
+                                    </tr>
+                                    <tr class="hover:bg-rose-50">
+                                        <td class="py-3 px-4 font-semibold">كلوريد الهيدروجين (حامض الهيدروكلوريك)</td>
+                                        <td class="py-3 px-4 text-center font-mono font-bold" dir="ltr">HCl</td>
+                                        <td class="py-3 px-4 font-semibold">الماء</td>
+                                        <td class="py-3 px-4 text-center font-mono font-bold" dir="ltr">H<sub>2</sub>O</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- محتوى التبويب 4: مقارنة سريعة -->
+                <div id="tab-compare" class="exp-content hidden p-6 space-y-6">
+                    <h3 class="text-xl font-extrabold text-slate-800">الجدول (2-3): مقارنة مرئية بين المركبات الأيونية والتساهمية</h3>
+                    <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
+                        <table class="w-full text-center text-sm sm:text-base">
+                            <thead>
+                                <tr class="bg-slate-800 text-white">
+                                    <th class="py-4 px-4 font-bold">وجه المقارنة</th>
+                                    <th class="py-4 px-4 font-bold bg-emerald-700">المركبات الأيونية</th>
+                                    <th class="py-4 px-4 font-bold bg-rose-700">المركبات التساهمية</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 bg-white">
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-4 px-4 font-bold text-slate-700">درجة الانصهار والغليان</td>
+                                    <td class="py-4 px-4 text-emerald-800 font-semibold">🔥 عالية (مرتفعة)</td>
+                                    <td class="py-4 px-4 text-rose-800 font-semibold">❄️ واطئة (منخفضة)</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-4 px-4 font-bold text-slate-700">القابلية للتفتت والطرق</td>
+                                    <td class="py-4 px-4 text-emerald-800 font-semibold">🪨 صلب وقابل للتفتت (هش)</td>
+                                    <td class="py-4 px-4 text-rose-800 font-semibold">💎 لا يتفتت وقابل للتشكيل</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-4 px-4 font-bold text-slate-700">قابلية الذوبان في الماء</td>
+                                    <td class="py-4 px-4 text-emerald-800 font-semibold">💧 قابل للذوبان في الماء</td>
+                                    <td class="py-4 px-4 text-rose-800 font-semibold">🛢️ الكثير منها غير قابل للذوبان في الماء</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-4 px-4 font-bold text-slate-700">التوصيل الكهربائي للمحاليل</td>
+                                    <td class="py-4 px-4 text-emerald-800 font-semibold">💡 موصل للكهربائية</td>
+                                    <td class="py-4 px-4 text-rose-800 font-semibold">🚫 بعض محاليلها غير موصل للكهربائية</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= القسم 2: المحاكاة التفاعلية ================= -->
+        <section id="sec-sim" class="page-section hidden fade-in space-y-6">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mb-2">مختبر المحاكاة التفاعلي 🧪</h2>
+                <p class="text-slate-600 text-sm sm:text-base">استكشف بنفسك كيف تتكون الروابط، ولماذا تتفتت البلورات، وكيف توصل المحاليل الكهرباء.</p>
+            </div>
+
+            <!-- محاكاة 1: تكوين الرابطة الأيونية والتساهمية -->
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+                    <div>
+                        <h3 class="text-xl font-extrabold text-slate-800">محاكاة 1: تكوين الرابطة الأيونية مقابل التساهمية</h3>
+                        <p class="text-sm text-slate-500">اختر نوع الرابطة وشاهد سلوك إلكترونات التكافؤ</p>
+                    </div>
+                    <div class="flex bg-slate-100 p-1 rounded-xl">
+                        <button onclick="setBondMode('ionic')" id="btn-bond-ionic" class="px-4 py-2 rounded-lg text-sm font-bold bg-emerald-600 text-white shadow-sm transition-all">وضع الأيوني (Na + Cl)</button>
+                        <button onclick="setBondMode('covalent')" id="btn-bond-covalent" class="px-4 py-2 rounded-lg text-sm font-bold text-slate-600 transition-all">وضع التساهمي (H + H)</button>
+                    </div>
+                </div>
+
+                <!-- منطقة الرسم SVG للمحاكاة 1 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 flex flex-col items-center justify-center min-h-[260px]">
+                    <div id="bond-svg-container" class="w-full max-w-xl flex justify-center">
+                        <!-- يتم توليدها بواسطة JS -->
+                    </div>
+                    <div id="bond-explanation" class="mt-4 text-center text-sm sm:text-base font-semibold text-slate-700 bg-white px-5 py-3 rounded-xl border border-slate-200 w-full max-w-xl">
+                        ذرة الصوديوم (Na) لديها (11+ و 11-) وذرة الكلور (Cl) لديها (17+ و 17-). اضغط على الزر لنقل إلكترون التكافؤ!
+                    </div>
+                    <div class="mt-4 flex gap-3">
+                        <button id="bond-action-btn" onclick="triggerBondAction()" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md transition-transform active:scale-95">
+                            ⚡ انقل الإلكترون
+                        </button>
+                        <button onclick="resetBondSim()" class="px-4 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl transition-colors">
+                            إعادة الضبط
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- محاكاة 2: هشاشة البلورة عند الطرق -->
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+                    <div>
+                        <h3 class="text-xl font-extrabold text-slate-800">محاكاة 2: هشاشة الشبكة البلورية عند الطرق (الشكل 2)</h3>
+                        <p class="text-sm text-slate-500">لاحظ ماذا يحدث عند انزلاق صفوف الأيونات في المركب الأيوني</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 flex flex-col items-center">
+                    <div class="relative py-6 px-4 overflow-hidden w-full max-w-md flex flex-col items-center">
+                        <!-- المطرقة -->
+                        <div id="hammer-icon" class="text-4xl absolute -top-1 right-6 transition-transform duration-300 origin-bottom-right" style="transform: rotate(35deg);">
+                            🔨
+                        </div>
+                        <!-- الصف العلوي -->
+                        <div id="crystal-row-top" class="flex gap-2 mb-2 transition-transform duration-500 ease-out">
+                            <div class="w-12 h-12 rounded-full bg-indigo-500 text-white flex items-center justify-center font-extrabold text-lg shadow-md border-2 border-indigo-300">+</div>
+                            <div class="w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center font-extrabold text-lg shadow-md border-2 border-emerald-300">-</div>
+                            <div class="w-12 h-12 rounded-full bg-indigo-500 text-white flex items-center justify-center font-extrabold text-lg shadow-md border-2 border-indigo-300">+</div>
+                            <div class="w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center font-extrabold text-lg shadow-md border-2 border-emerald-300">-</div>
+                        </div>
+                        <!-- أسهم التنافر -->
+                        <div id="repel-arrows" class="hidden flex gap-6 text-red-600 font-extrabold text-xl animate-bounce my-1">
+                            <span>↕️ تنافر!</span>
+                            <span>↕️ تنافر!</span>
+                        </div>
+                        <!-- الصف السفلي -->
+                        <div id="crystal-row-bottom" class="flex gap-2 transition-transform duration-500">
+                            <div class="w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center font-extrabold text-lg shadow-md border-2 border-emerald-300">-</div>
+                            <div class="w-12 h-12 rounded-full bg-indigo-500 text-white flex items-center justify-center font-extrabold text-lg shadow-md border-2 border-indigo-300">+</div>
+                            <div class="w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center font-extrabold text-lg shadow-md border-2 border-emerald-300">-</div>
+                            <div class="w-12 h-12 rounded-full bg-indigo-500 text-white flex items-center justify-center font-extrabold text-lg shadow-md border-2 border-indigo-300">+</div>
+                        </div>
+                    </div>
+
+                    <p id="crystal-msg" class="text-center text-sm sm:text-base font-semibold text-slate-700 bg-white px-5 py-3 rounded-xl border border-slate-200 max-w-xl mb-4">
+                        الشحنات المختلفة متقابلة (+ مقابل -)، لذلك تتجاذب الأيونات بقوة وتستقر الشبكة البلورية.
+                    </p>
+
+                    <div class="flex gap-3">
+                        <button onclick="strikeCrystal()" class="px-6 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl shadow-md transition-transform active:scale-95">
+                            🔨 اطرق البلورة بمطرقة
+                        </button>
+                        <button onclick="resetCrystal()" class="px-4 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl transition-colors">
+                            إعادة الترتيب
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- محاكاة 3: اختبار التوصيل الكهربائي -->
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+                <div class="mb-6">
+                    <h3 class="text-xl font-extrabold text-slate-800">محاكاة 3: اختبار التوصيل الكهربائي</h3>
+                    <p class="text-sm text-slate-500">اختر المادة داخل الكأس وراقب المصباح الكهربائي وحركة الأيونات أو الجزيئات</p>
+                </div>
+
+                <div class="flex flex-wrap gap-2 justify-center mb-6">
+                    <button onclick="setConductivity('solid')" data-cond="solid" class="cond-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow-sm">
+                        🧂 ملح طعام صلب (غير ذائب)
+                    </button>
+                    <button onclick="setConductivity('nacl_aq')" data-cond="nacl_aq" class="cond-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
+                        💧 محلول كلوريد الصوديوم
+                    </button>
+                    <button onclick="setConductivity('sugar_aq')" data-cond="sugar_aq" class="cond-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
+                        🍬 محلول السكر (السكروز)
+                    </button>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 flex flex-col items-center">
+                    <!-- دائرة كهربائية مبسطة -->
+                    <div class="relative w-full max-w-md h-64 bg-white rounded-2xl border border-slate-200 shadow-inner flex flex-col items-center justify-between p-4">
+                        <!-- المصباح والبطارية -->
+                        <div class="w-full flex justify-around items-center z-10">
+                            <div class="flex flex-col items-center">
+                                <div id="bulb-wrapper" class="text-5xl transition-all duration-300 opacity-40 grayscale">💡</div>
+                                <span id="bulb-status" class="text-xs font-extrabold text-slate-400 mt-1">لا يتوهج</span>
+                            </div>
+                            <div class="bg-slate-800 text-white px-3 py-2 rounded-lg text-xs font-bold flex items-center gap-2 shadow">
+                                <span>🔋 بطارية</span>
+                            </div>
+                        </div>
+
+                        <!-- الأسلاك -->
+                        <div class="absolute top-12 left-1/4 right-1/4 h-1 bg-slate-700"></div>
+                        <div class="absolute top-12 left-1/4 w-1 h-32 bg-slate-700"></div>
+                        <div class="absolute top-12 right-1/4 w-1 h-32 bg-slate-700"></div>
+
+                        <!-- الكأس والأقطاب -->
+                        <div id="beaker" class="relative w-64 h-28 border-x-4 border-b-4 border-slate-400 rounded-b-2xl bg-sky-50/40 flex items-center justify-center overflow-hidden">
+                            <!-- الكاثود والأنود -->
+                            <div class="absolute left-6 top-0 bottom-4 w-3 bg-slate-600 rounded-b text-[9px] text-white flex items-end justify-center pb-1 font-bold"></div>
+                            <span class="absolute left-1 bottom-1 text-[10px] font-bold text-slate-600">أنود (+)</span>
+                            <div class="absolute right-6 top-0 bottom-4 w-3 bg-slate-600 rounded-b text-[9px] text-white flex items-end justify-center pb-1 font-bold"></div>
+                            <span class="absolute right-1 bottom-1 text-[10px] font-bold text-slate-600">كاثود (-)</span>
+                            
+                            <!-- محتوى الكأس -->
+                            <div id="beaker-content" class="w-full h-full relative flex items-end justify-center pb-2">
+                                <!-- يتم تعبئتها بـ JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <p id="cond-msg" class="mt-4 text-center text-sm sm:text-base font-semibold text-slate-700 bg-white px-5 py-3 rounded-xl border border-slate-200 max-w-xl">
+                        المركب الأيوني الصلب غير الذائب: الأيونات مقيدة داخل الشبكة البلورية ولا تتحرك بحرية، لذلك <strong>لا يوصل التيار الكهربائي</strong>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= القسم 3: بطاقات المراجعة ================= -->
+        <section id="sec-cards" class="page-section hidden fade-in space-y-6">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mb-2">بطاقات المراجعة القابلة للقلب 🗂️</h2>
+                <p class="text-slate-600 text-sm sm:text-base">انقر على أي بطاقة لقلبها وقراءة الإجابة النموذجية من الدرس.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="flashcards-grid">
+                <!-- يتم توليد البطاقات بواسطة JS -->
+            </div>
+        </section>
+
+        <!-- ================= القسم 4: أسئلة متدرجة الصعوبة ================= -->
+        <section id="sec-quiz" class="page-section hidden fade-in space-y-6">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mb-2">أسئلة متدرجة الصعوبة 🎯</h2>
+                <p class="text-slate-600 text-sm sm:text-base">اختر المستوى وأجب عن الأسئلة مع تغذية راجعة فورية تشرح سبب الخطأ إن وجد.</p>
+            </div>
+
+            <!-- أزرار المستويات -->
+            <div class="flex flex-wrap justify-center gap-3">
+                <button onclick="setQuizLevel('easy')" data-level="easy" class="lvl-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-emerald-600 text-white shadow-sm">
+                    🟢 المستوى السهل (تذكر)
+                </button>
+                <button onclick="setQuizLevel('medium')" data-level="medium" class="lvl-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-slate-100 text-slate-700 hover:bg-slate-200">
+                    🟡 المستوى المتوسط (فهم وتصنيف)
+                </button>
+                <button onclick="setQuizLevel('hard')" data-level="hard" class="lvl-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-slate-100 text-slate-700 hover:bg-slate-200">
+                    🔴 المستوى المتقدم (تفكير ناقد - ص28)
+                </button>
+            </div>
+
+            <div id="quiz-container" class="space-y-4 max-w-3xl mx-auto">
+                <!-- يتم توليد الأسئلة بواسطة JS -->
+            </div>
+        </section>
+
+        <!-- ================= القسم 5: الاختبار النهائي ================= -->
+        <section id="sec-exam" class="page-section hidden fade-in space-y-6">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mb-2">الاختبار النهائي الشامل 📝</h2>
+                <p class="text-slate-600 text-sm sm:text-base">اختبر معلوماتك في 8 أسئلة شاملة، ثم احصل على نتيجتك وتحليل للمواضيع التي تحتاج لمراجعتها.</p>
+            </div>
+
+            <div id="exam-form-container" class="max-w-3xl mx-auto space-y-5">
+                <!-- أسئلة الاختبار تولد هنا -->
+            </div>
+
+            <div id="exam-submit-area" class="text-center max-w-3xl mx-auto">
+                <button onclick="submitExam()" class="px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-base rounded-2xl shadow-lg transition-transform active:scale-95">
+                    تسليم الاختبار وعرض النتيجة
+                </button>
+            </div>
+
+            <!-- نتيجة الاختبار -->
+            <div id="exam-result-container" class="hidden max-w-3xl mx-auto bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200 space-y-6">
+                <!-- تظهر هنا النتيجة والتحليل -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="bg-white border-t border-slate-200 py-5 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs sm:text-sm text-slate-500 font-semibold">
+            مصمم خصيصاً لدعم تعلم درس "المركبات الأيونية والتساهمية" — بالاعتماد الحصري على المادة الدراسية (صفحة 24 - 28).
+        </div>
+    </footer>
+
+    <!-- رسالة تنبيه مخصصة بدلاً من alert() -->
+    <div id="toast-msg" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-6 py-3 rounded-2xl shadow-xl font-bold text-sm hidden z-50 transition-all">
+    </div>
+
+    <script>
+        /* ================= إدارة التنقل بين الأقسام ================= */
+        function switchSection(sectionId) {
+            document.querySelectorAll('.page-section').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById('sec-' + sectionId);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.nav === sectionId) {
+                    btn.className = 'nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-indigo-600 text-white shadow-sm';
+                } else {
+                    btn.className = 'nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:bg-slate-100';
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchExplainTab(tabId) {
+            document.querySelectorAll('.exp-content').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById('tab-' + tabId);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.exp-tab').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.className = 'exp-tab px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-white text-indigo-700 shadow-sm border border-slate-200';
+                } else {
+                    btn.className = 'exp-tab px-4 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-600 hover:bg-white/60';
+                }
+            });
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-msg');
+            toast.textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        /* ================= محاكاة 1: تكوين الرابطة ================= */
+        let currentBondMode = 'ionic';
+        let bondCompleted = false;
+
+        function setBondMode(mode) {
+            currentBondMode = mode;
+            bondCompleted = false;
+            const ionicBtn = document.getElementById('btn-bond-ionic');
+            const covBtn = document.getElementById('btn-bond-covalent');
+            const actionBtn = document.getElementById('bond-action-btn');
+
+            if (mode === 'ionic') {
+                ionicBtn.className = 'px-4 py-2 rounded-lg text-sm font-bold bg-emerald-600 text-white shadow-sm transition-all';
+                covBtn.className = 'px-4 py-2 rounded-lg text-sm font-bold text-slate-600 transition-all';
+                actionBtn.textContent = '⚡ انقل الإلكترون';
+            } else {
+                covBtn.className = 'px-4 py-2 rounded-lg text-sm font-bold bg-rose-600 text-white shadow-sm transition-all';
+                ionicBtn.className = 'px-4 py-2 rounded-lg text-sm font-bold text-slate-600 transition-all';
+                actionBtn.textContent = '🤝 شارك الإلكترونات';
+            }
+            renderBondSVG();
+        }
+
+        function renderBondSVG() {
+            const container = document.getElementById('bond-svg-container');
+            const exp = document.getElementById('bond-explanation');
+
+            if (currentBondMode === 'ionic') {
+                if (!bondCompleted) {
+                    container.innerHTML = `
+                        <svg viewBox="0 0 420 180" class="w-full h-44">
+                            <!-- ذرة Cl (يسار) -->
+                            <circle cx="105" cy="90" r="60" fill="#d1fae5" stroke="#059669" stroke-width="3" stroke-dasharray="6,4"/>
+                            <circle cx="105" cy="90" r="24" fill="#059669"/>
+                            <text x="105" y="95" text-anchor="middle" fill="white" font-size="13" font-weight="bold">17+</text>
+                            <text x="105" y="20" text-anchor="middle" fill="#047857" font-size="14" font-weight="bold">ذرة Cl (17-)</text>
+                            <!-- ذرة Na (يمين) -->
+                            <circle cx="315" cy="90" r="60" fill="#e0e7ff" stroke="#4f46e5" stroke-width="3" stroke-dasharray="6,4"/>
+                            <circle cx="315" cy="90" r="24" fill="#4f46e5"/>
+                            <text x="315" y="95" text-anchor="middle" fill="white" font-size="13" font-weight="bold">11+</text>
+                            <text x="315" y="20" text-anchor="middle" fill="#4338ca" font-size="14" font-weight="bold">ذرة Na (11-)</text>
+                            <!-- إلكترون التكافؤ -->
+                            <circle id="moving-e" cx="255" cy="90" r="9" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+                            <text x="255" y="72" text-anchor="middle" fill="#b45309" font-size="12" font-weight="bold">1e⁻</text>
+                        </svg>`;
+                    exp.innerHTML = 'ذرة الصوديوم (<strong>Na</strong>) لديها (11+ و 11-) وذرة الكلور (<strong>Cl</strong>) لديها (17+ و 17-). اضغط على <strong>"انقل الإلكترون"</strong>.';
+                } else {
+                    container.innerHTML = `
+                        <svg viewBox="0 0 420 180" class="w-full h-44">
+                            <!-- أيون Cl- -->
+                            <circle cx="150" cy="90" r="60" fill="#a7f3d0" stroke="#047857" stroke-width="4"/>
+                            <circle cx="150" cy="90" r="24" fill="#047857"/>
+                            <text x="150" y="95" text-anchor="middle" fill="white" font-size="13" font-weight="bold">17+</text>
+                            <text x="150" y="20" text-anchor="middle" fill="#047857" font-size="15" font-weight="bold">أيون Cl⁻ (18-)</text>
+                            <!-- أيون Na+ -->
+                            <circle cx="270" cy="90" r="54" fill="#c7d2fe" stroke="#4338ca" stroke-width="4"/>
+                            <circle cx="270" cy="90" r="24" fill="#4338ca"/>
+                            <text x="270" y="95" text-anchor="middle" fill="white" font-size="13" font-weight="bold">11+</text>
+                            <text x="270" y="20" text-anchor="middle" fill="#4338ca" font-size="15" font-weight="bold">أيون Na⁺ (10-)</text>
+                            <!-- رمز التجاذب -->
+                            <text x="210" y="95" text-anchor="middle" fill="#ef4444" font-size="18" font-weight="bold">⇄</text>
+                        </svg>`;
+                    exp.innerHTML = '✅ تحولت ذرة الصوديوم إلى أيون موجب <strong dir="ltr">Na⁺</strong> (11+ و 10-) والكلور إلى أيون سالب <strong dir="ltr">Cl⁻</strong> (17+ و 18-) فتجاذبا لتكوين كلوريد الصوديوم!';
+                }
+            } else {
+                if (!bondCompleted) {
+                    container.innerHTML = `
+                        <svg viewBox="0 0 420 180" class="w-full h-44">
+                            <circle cx="130" cy="90" r="55" fill="#ffe4e6" stroke="#e11d48" stroke-width="3" stroke-dasharray="5,5"/>
+                            <circle cx="130" cy="90" r="20" fill="#e11d48"/>
+                            <text x="130" y="95" text-anchor="middle" fill="white" font-size="13" font-weight="bold">+1</text>
+                            <circle cx="185" cy="90" r="7" fill="#f59e0b"/>
+                            <text x="130" y="24" text-anchor="middle" fill="#be123c" font-size="14" font-weight="bold">ذرة هيدروجين (H)</text>
+
+                            <circle cx="290" cy="90" r="55" fill="#ffe4e6" stroke="#e11d48" stroke-width="3" stroke-dasharray="5,5"/>
+                            <circle cx="290" cy="90" r="20" fill="#e11d48"/>
+                            <text x="290" y="95" text-anchor="middle" fill="white" font-size="13" font-weight="bold">+1</text>
+                            <circle cx="235" cy="90" r="7" fill="#f59e0b"/>
+                            <text x="290" y="24" text-anchor="middle" fill="#be123c" font-size="14" font-weight="bold">ذرة هيدروجين (H)</text>
+                        </svg>`;
+                    exp.innerHTML = 'ذرتا هيدروجين، كل منهما لديها إلكترون تكافؤ واحد. اضغط على <strong>"شارك الإلكترونات"</strong> ليمتلئ الغلاف الخارجي لكليهما.';
+                } else {
+                    container.innerHTML = `
+                        <svg viewBox="0 0 420 180" class="w-full h-44">
+                            <circle cx="175" cy="90" r="58" fill="#fecdd3" fill-opacity="0.7" stroke="#be123c" stroke-width="3"/>
+                            <circle cx="245" cy="90" r="58" fill="#fecdd3" fill-opacity="0.7" stroke="#be123c" stroke-width="3"/>
+                            <circle cx="165" cy="90" r="20" fill="#be123c"/>
+                            <text x="165" y="95" text-anchor="middle" fill="white" font-size="13" font-weight="bold">+1</text>
+                            <circle cx="255" cy="90" r="20" fill="#be123c"/>
+                            <text x="255" y="95" text-anchor="middle" fill="white" font-size="13" font-weight="bold">+1</text>
+                            <!-- الإلكترونات المشتركة -->
+                            <circle cx="210" cy="78" r="7" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/>
+                            <circle cx="210" cy="102" r="7" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/>
+                            <text x="210" y="20" text-anchor="middle" fill="#be123c" font-size="15" font-weight="bold">جزيء الهيدروجين H—H (رابطة تساهمية)</text>
+                        </svg>`;
+                    exp.innerHTML = '✅ تشاركت الذرتان في إلكتروني التكافؤ فأصبح الغلاف الخارجي ممتلئاً ومستقراً وتكون جزيء الهيدروجين <strong dir="ltr">H<sub>2</sub></strong>!';
+                }
+            }
+        }
+
+        function triggerBondAction() {
+            bondCompleted = true;
+            renderBondSVG();
+        }
+        function resetBondSim() {
+            bondCompleted = false;
+            renderBondSVG();
+        }
+
+        /* ================= محاكاة 2: هشاشة البلورة ================= */
+        function strikeCrystal() {
+            const hammer = document.getElementById('hammer-icon');
+            const topRow = document.getElementById('crystal-row-top');
+            const repel = document.getElementById('repel-arrows');
+            const msg = document.getElementById('crystal-msg');
+
+            hammer.style.transform = 'rotate(-30deg)';
+            setTimeout(() => {
+                topRow.style.transform = 'translateX(-55px) translateY(-10px)';
+                repel.classList.remove('hidden');
+                msg.innerHTML = '⚠️ عند الطرق، انزلق الصف العلوي فاصطفت <strong>الشحنات المتشابهة مقابل بعضها</strong> (+ أمام + و - أمام -) مما سبب تنافراً وتشققاً وتفتتاً للبلورة!';
+                hammer.style.transform = 'rotate(35deg)';
+            }, 250);
+        }
+
+        function resetCrystal() {
+            document.getElementById('crystal-row-top').style.transform = 'translate(0, 0)';
+            document.getElementById('repel-arrows').classList.add('hidden');
+            document.getElementById('crystal-msg').innerHTML = 'الشحنات المختلفة متقابلة (+ مقابل -)، لذلك تتجاذب الأيونات بقوة وتستقر الشبكة البلورية.';
+        }
+
+        /* ================= محاكاة 3: التوصيل الكهربائي ================= */
+        function setConductivity(mode) {
+            document.querySelectorAll('.cond-btn').forEach(btn => {
+                if (btn.dataset.cond === mode) {
+                    btn.className = 'cond-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow-sm';
+                } else {
+                    btn.className = 'cond-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
+                }
+            });
+
+            const bulb = document.getElementById('bulb-wrapper');
+            const status = document.getElementById('bulb-status');
+            const content = document.getElementById('beaker-content');
+            const msg = document.getElementById('cond-msg');
+
+            if (mode === 'solid') {
+                bulb.className = 'text-5xl transition-all duration-300 opacity-40 grayscale';
+                status.textContent = 'لا يتوهج';
+                status.className = 'text-xs font-extrabold text-slate-400 mt-1';
+                content.innerHTML = `
+                    <div class="grid grid-cols-4 gap-1 mb-1">
+                        <span class="w-5 h-5 rounded-full bg-indigo-500 text-white text-[10px] flex items-center justify-center font-bold">+</span>
+                        <span class="w-5 h-5 rounded-full bg-emerald-500 text-white text-[10px] flex items-center justify-center font-bold">-</span>
+                        <span class="w-5 h-5 rounded-full bg-indigo-500 text-white text-[10px] flex items-center justify-center font-bold">+</span>
+                        <span class="w-5 h-5 rounded-full bg-emerald-500 text-white text-[10px] flex items-center justify-center font-bold">-</span>
+                    </div>`;
+                msg.innerHTML = 'المركب الأيوني الصلب غير الذائب: الأيونات مقيدة داخل الشبكة البلورية ولا تتحرك بحرية، لذلك <strong>لا يوصل التيار الكهربائي</strong>.';
+            } else if (mode === 'nacl_aq') {
+                bulb.className = 'text-5xl transition-all duration-300 bulb-on';
+                status.textContent = 'يتوهج بقوة!';
+                status.className = 'text-xs font-extrabold text-amber-500 mt-1';
+                content.innerHTML = `
+                    <span class="ion-moving absolute top-4 right-14 w-6 h-6 rounded-full bg-indigo-600 text-white text-xs flex items-center justify-center font-bold" style="--tx:12px;--ty:-4px;">+</span>
+                    <span class="ion-moving absolute top-12 left-16 w-6 h-6 rounded-full bg-emerald-600 text-white text-xs flex items-center justify-center font-bold" style="--tx:-15px;--ty:6px;">-</span>
+                    <span class="ion-moving absolute bottom-5 right-20 w-6 h-6 rounded-full bg-indigo-600 text-white text-xs flex items-center justify-center font-bold" style="--tx:14px;--ty:5px;">+</span>
+                    <span class="ion-moving absolute bottom-6 left-20 w-6 h-6 rounded-full bg-emerald-600 text-white text-xs flex items-center justify-center font-bold" style="--tx:-12px;--ty:-6px;">-</span>`;
+                msg.innerHTML = '✅ محلول كلوريد الصوديوم: الأيونات المشحونة تتحرك بحرية في الماء وتنجذب إلى الأقطاب المخالفة لها، ناقلةً التيار الكهربائي <strong>فيتوهج المصباح</strong>!';
+            } else {
+                bulb.className = 'text-5xl transition-all duration-300 opacity-40 grayscale';
+                status.textContent = 'لا يتوهج';
+                status.className = 'text-xs font-extrabold text-slate-400 mt-1';
+                content.innerHTML = `
+                    <span class="ion-moving absolute top-5 left-16 px-2 py-0.5 rounded-full bg-rose-200 text-rose-800 text-[10px] font-bold" style="--tx:8px;--ty:5px;">جزيء سكر</span>
+                    <span class="ion-moving absolute bottom-5 right-16 px-2 py-0.5 rounded-full bg-rose-200 text-rose-800 text-[10px] font-bold" style="--tx:-8px;--ty:-5px;">جزيء سكر</span>`;
+                msg.innerHTML = 'السكر مركب تساهمي يذوب في الماء مكوناً <strong>جزيئات غير مشحونة</strong> (لا يكون أيونات)، لذلك <strong>لا يوصل محلوله التيار الكهربائي</strong>.';
+            }
+        }
+
+        /* ================= القسم 3: بطاقات المراجعة ================= */
+        const flashcards = [
+            { q: 'ما المقصود بإلكترونات التكافؤ؟', a: 'هي إلكترونات الغلاف الخارجي للذرة التي تفقدها أو تكتسبها أو تساهم بها، وتحدد ما إذا كان المركب أيونياً أو تساهمياً.' },
+            { q: 'كيف تتكون المركبات الأيونية؟', a: 'تتكون من قوى تجاذب قوية بين أيونات ذات شحنات مختلفة؛ بتفاعل فلز (يفقد إلكترونات) مع لافلز (يكتسب إلكترونات).' },
+            { q: 'ما هي الشبكة البلورية (Crystal Lattice)؟', a: 'شكل ثلاثي الأبعاد ينشأ عند ترابط الأيونات في المركبات الأيونية، حيث يكون كل أيون محاطاً بأيونات ذات شحنات مختلفة ومرتبطاً معها.' },
+            { q: 'كيف تتكون المركبات التساهمية؟', a: 'عندما تشارك مجموعة من الذرات في إلكترونات التكافؤ بحيث يكون الغلاف الخارجي لكليهما ممتلئاً (أكثر استقراراً).' },
+            { q: 'اذكر أمثلة للعناصر ثنائية الذرة؟', a: 'الهيدروجين H2، الأوكسجين O2، النتروجين N2، والهالوجينات: الفلور F2، البروم Br2، الكلور Cl2، اليود I2.' },
+            { q: 'لماذا تتفتت البلورات الأيونية عند طرقها؟', a: 'لأنه عند الطرق يتغير ترتيب الأيونات فتصطف الشحنات المتشابهة بشكل متقابل وتتنافر مسببة تفكك البلورة.' },
+            { q: 'لماذا لا يوصل محلول السكر الكهرباء؟', a: 'لأن السكر مركب تساهمي يذوب في الماء مكوناً جزيئات غير مشحونة (لا يكون أيونات).' },
+            { q: 'حقيقة علمية: هل كل المركبات التساهمية غير موصلة للكهرباء؟', a: 'لا؛ هناك مركبات تساهمية كبعض الأحماض تكون أيونات عند إذابتها في الماء ولها القابلية على التوصيل الكهربائي كالمحاليل الأيونية.' }
+        ];
+
+        function renderFlashcards() {
+            const grid = document.getElementById('flashcards-grid');
+            grid.innerHTML = flashcards.map((card, i) => `
+                <div class="perspective-1000 h-52 cursor-pointer" onclick="this.firstElementChild.classList.toggle('rotate-y-180')">
+                    <div class="transform-style-3d relative w-full h-full">
+                        <!-- الوجه الأمامي -->
+                        <div class="backface-hidden absolute inset-0 bg-white rounded-2xl border-2 border-indigo-100 shadow-sm p-5 flex flex-col items-center justify-center text-center hover:border-indigo-300 transition-colors">
+                            <span class="text-xs font-bold text-indigo-500 bg-indigo-50 px-3 py-1 rounded-full mb-3">بطاقة ${i + 1}</span>
+                            <h4 class="font-extrabold text-slate-800 text-base sm:text-lg leading-snug">${card.q}</h4>
+                            <span class="text-xs text-slate-400 mt-4 font-semibold">انقر لقلب البطاقة ↻</span>
+                        </div>
+                        <!-- الوجه الخلفي -->
+                        <div class="backface-hidden rotate-y-180 absolute inset-0 bg-gradient-to-br from-indigo-600 to-indigo-800 text-white rounded-2xl shadow-md p-5 flex flex-col items-center justify-center text-center">
+                            <span class="text-xs font-bold bg-white/20 px-3 py-1 rounded-full mb-3">الإجابة</span>
+                            <p class="text-sm sm:text-base leading-relaxed font-semibold">${card.a}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /* ================= القسم 4: أسئلة متدرجة الصعوبة ================= */
+        const gradedQuestions = {
+            easy: [
+                {
+                    q: 'أي المركبات تمتاز بدرجة انصهار وغليان مرتفعة؟',
+                    opts: ['المركبات الأيونية', 'المركبات التساهمية', 'الغازات النبيلة', 'الزيوت'],
+                    ans: 0,
+                    reason: 'المركبات الأيونية تمتاز بدرجة انصهار وغليان مرتفعة بسبب الترابط الأيوني القوي الذي يربط الأيونات ببعضها.'
+                },
+                {
+                    q: 'ما اسم الشكل ثلاثي الأبعاد الذي تتخذه الأيونات في المركب الأيوني الصلب؟',
+                    opts: ['الجزيء ثنائي الذرة', 'الشبكة البلورية', 'المحلول المشبع', 'قوى فاندرفالز'],
+                    ans: 1,
+                    reason: 'الشبكة البلورية (Crystal Lattice) هي الشكل ثلاثي الأبعاد الناتج عن ترابط الأيونات ذات الشحنات المختلفة.'
+                }
+            ],
+            medium: [
+                {
+                    q: 'أي من المركبات التالية يُعد مركباً أيونياً؟ (من أسئلة الكتاب ص28)',
+                    opts: ['الماء H2O', 'ثنائي أوكسيد الكاربون CO2', 'كلوريد الصوديوم NaCl', 'السكر C6H12O6'],
+                    ans: 2,
+                    reason: 'كلوريد الصوديوم (NaCl) مركب أيوني يتكون من تفاعل فلز (Na) مع لافلز (Cl)، بينما البقية مركبات تساهمية.'
+                },
+                {
+                    q: 'أي الخواص التالية تصف محلول المركب الأيوني؟ (من أسئلة الكتاب ص28)',
+                    opts: ['موصل جيد للتيار الكهربائي', 'درجة غليان منخفضة', 'درجة انصهار منخفضة', 'موصل رديء للتيار الكهربائي'],
+                    ans: 0,
+                    reason: 'محلول المركب الأيوني موصل جيد للتيار الكهربائي لأن الأيونات المشحونة تتحرك بحرية في الماء وتنجذب للأقطاب المخالفة.'
+                }
+            ],
+            hard: [
+                {
+                    q: 'تفكير ناقد: لماذا لا توصل بلورات المركبات الأيونية الصلبة التيار الكهربائي، بينما يوصلها محلولها في الماء؟',
+                    opts: ['لأن الماء يولد الكهرباء تلقائياً', 'لأن الأيونات في الحالة الصلبة مقيدة وفي المحلول حرة الحركة', 'لأن البلورة الصلبة مركب تساهمي', 'لأن الأيونات تختفي عند الذوبان'],
+                    ans: 1,
+                    reason: 'في الحالة الصلبة تكون الأيونات مقيدة داخل الشبكة البلورية، وعند الذوبان في الماء تتحرك بحرية وتنجذب للأقطاب المخالفة ناقلةً التيار الكهربائي.'
+                },
+                {
+                    q: 'تفكير ناقد: لماذا لا توصل معظم المركبات التساهمية الذائبة في الماء (مثل السكر) التيار الكهربائي؟',
+                    opts: ['لأنها تكون جزيئات غير مشحونة ولا تكون أيونات', 'لأنها لا تذوب أبداً في الماء', 'لأنها صلبة وقابلة للتفتت', 'لأنها تحتوي على فلزات'],
+                    ans: 0,
+                    reason: 'المركبات التساهمية مثل السكر تذوب مكونة جزيئات غير مشحونة ولا تكون أيونات، لذلك لا تستطيع نقل التيار الكهربائي.'
+                }
+            ]
+        };
+
+        function setQuizLevel(level) {
+            document.querySelectorAll('.lvl-btn').forEach(btn => {
+                if (btn.dataset.level === level) {
+                    btn.className = 'lvl-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-indigo-600 text-white shadow-sm';
+                } else {
+                    btn.className = 'lvl-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-slate-100 text-slate-700 hover:bg-slate-200';
+                }
+            });
+
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = gradedQuestions[level].map((item, idx) => `
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <h4 class="font-extrabold text-slate-800 text-base sm:text-lg mb-4">${idx + 1}. ${item.q}</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        ${item.opts.map((opt, oIdx) => `
+                            <button onclick="checkGradedAns('${level}', ${idx}, ${oIdx}, this)" class="text-right px-4 py-3 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 transition-all font-semibold text-sm text-slate-700">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="fb-${level}-${idx}" class="hidden mt-4 p-4 rounded-xl text-sm font-semibold"></div>
+                </div>
+            `).join('');
+        }
+
+        function checkGradedAns(level, qIdx, optIdx, btn) {
+            const item = gradedQuestions[level][qIdx];
+            const fb = document.getElementById(`fb-${level}-${qIdx}`);
+            fb.classList.remove('hidden');
+
+            if (optIdx === item.ans) {
+                fb.className = 'mt-4 p-4 rounded-xl text-sm font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200';
+                fb.innerHTML = `✅ إجابة صحيحة! أحسنت. ${item.reason}`;
+            } else {
+                fb.className = 'mt-4 p-4 rounded-xl text-sm font-semibold bg-rose-50 text-rose-800 border border-rose-200';
+                fb.innerHTML = `❌ إجابة غير صحيحة. <strong>السبب:</strong> ${item.reason}`;
+            }
+        }
+
+        /* ================= القسم 5: الاختبار النهائي ================= */
+        const finalExam = [
+            { topic: 'مفهوم الروابط', tab: 'intro', q: 'الإلكترونات المسؤولة عن الترابط بين الذرات وتحديد نوع المركب هي:', opts: ['إلكترونات الغلاف الداخلي', 'إلكترونات التكافؤ', 'البروتونات', 'النيوترونات'], ans: 1 },
+            { topic: 'المركبات الأيونية', tab: 'ionic', q: 'تتكون المركبات الأيونية من تفاعل:', opts: ['لافلز مع لافلز', 'فلز مع فلز', 'فلز مع لافلز', 'جزيئات غير مشحونة'], ans: 2 },
+            { topic: 'المركبات الأيونية', tab: 'ionic', q: 'ما هو الأيون الموجب (الكتيون) في مركب أوكسيد المغنيسيوم MgO؟', opts: ['O2-', 'Mg2+', 'Na+', 'Ca2+'], ans: 1 },
+            { topic: 'المركبات التساهمية', tab: 'covalent', q: 'ما سبب انخفاض درجات انصهار وغليان المركبات التساهمية؟', opts: ['ضعف القوى بين الجزيئات مثل فاندرفالز', 'قوة الرابطة الأيونية', 'وجود الشبكة البلورية', 'احتواؤها على أيونات موجبة وسالبة'], ans: 0 },
+            { topic: 'المركبات التساهمية', tab: 'covalent', q: 'أي من المركبات التالية يُعد من المركبات التساهمية؟', opts: ['NaOH', 'MgO', 'NH3 (الأمونيا)', 'Ca(NO3)2'], ans: 2 },
+            { topic: 'التوصيل الكهربائي', tab: 'ionic', q: 'في حالة المركب الأيوني الصلب غير الذائب، فإن توصيله للكهرباء يكون:', opts: ['موصلاً ممتازاً', 'لا يوصل التيار الكهربائي', 'يتوهج المصباح بقوة', 'يوصل فقط عند الطرق'], ans: 1 },
+            { topic: 'التوصيل الكهربائي', tab: 'covalent', q: 'حقيقة علمية: أي المركبات التساهمية التالية تكون أيونات عند إذابتها في الماء وتوصل الكهرباء؟', opts: ['زيت الزيتون', 'بعض الأحماض', 'السكر', 'الميثان'], ans: 1 },
+            { topic: 'المقارنة والخواص', tab: 'compare', q: 'لماذا لا يمتزج زيت الزيتون بالماء؟', opts: ['لأن التجاذب بين جزيئات الماء أكبر بكثير من جذبها لجزيئات الزيت', 'لأن الزيت مركب أيوني', 'لأن الزيت يوصل الكهرباء', 'لأن الزيت ذو درجة انصهار مرتفعة'], ans: 0 }
+        ];
+
+        function renderExam() {
+            const container = document.getElementById('exam-form-container');
+            container.innerHTML = finalExam.map((item, idx) => `
+                <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+                    <div class="flex justify-between items-start gap-2 mb-3">
+                        <h4 class="font-extrabold text-slate-800 text-base">${idx + 1}. ${item.q}</h4>
+                        <span class="shrink-0 text-xs font-bold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-lg">${item.topic}</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${item.opts.map((opt, oIdx) => `
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-indigo-50 transition-colors">
+                                <input type="radio" name="exam-q-${idx}" value="${oIdx}" class="w-4 h-4 accent-indigo-600">
+                                <span class="text-sm font-semibold text-slate-700">${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function submitExam() {
+            let score = 0;
+            const weakTopics = new Map();
+
+            for (let i = 0; i < finalExam.length; i++) {
+                const selected = document.querySelector(`input[name="exam-q-${i}"]:checked`);
+                if (!selected) {
+                    showToast('يرجى الإجابة عن جميع الأسئلة قبل تسليم الاختبار.');
+                    return;
+                }
+                if (parseInt(selected.value) === finalExam[i].ans) {
+                    score++;
+                } else {
+                    weakTopics.set(finalExam[i].topic, finalExam[i].tab);
+                }
+            }
+
+            const percent = Math.round((score / finalExam.length) * 100);
+            const resBox = document.getElementById('exam-result-container');
+            resBox.classList.remove('hidden');
+
+            let msg = percent >= 85 ? 'ممتاز جداً! أتقنت الدرس بجدارة 🌟' :
+                      percent >= 60 ? 'جيد جداً! أداء رائع مع بعض النقاط البسيطة للمراجعة 👍' :
+                      'تحتاج إلى مراجعة سريعة لأقسام الدرس لتحقيق نتيجة أفضل 💪';
+
+            let weakHTML = '';
+            if (weakTopics.size > 0) {
+                weakHTML = `
+                    <div class="bg-amber-50 rounded-2xl p-5 border border-amber-200 text-right">
+                        <h4 class="font-extrabold text-amber-900 mb-3">📌 المواضيع التي تحتاج لمراجعتها:</h4>
+                        <div class="flex flex-wrap gap-2">
+                            ${Array.from(weakTopics.entries()).map(([topic, tab]) => `
+                                <button onclick="switchSection('explain'); switchExplainTab('${tab}');" class="px-4 py-2 bg-white border border-amber-300 text-amber-900 hover:bg-amber-100 rounded-xl text-sm font-bold shadow-sm transition-colors">
+                                    مراجعة: ${topic} ←
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>`;
+            } else {
+                weakHTML = `<div class="bg-emerald-50 text-emerald-800 rounded-2xl p-4 font-bold">🎉 رائع! أجبت عن جميع المواضيع بشكل صحيح 100%!</div>`;
+            }
+
+            resBox.innerHTML = `
+                <div class="text-center space-y-2">
+                    <div class="text-5xl font-extrabold text-indigo-600">${score} / ${finalExam.length}</div>
+                    <div class="text-lg font-bold text-slate-700">النسبة المئوية: ${percent}%</div>
+                    <p class="text-slate-600 font-semibold">${msg}</p>
+                </div>
+                ${weakHTML}
+                <div class="text-center">
+                    <button onclick="resetExam()" class="px-6 py-2.5 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-xl transition-colors">
+                        إعادة الاختبار
+                    </button>
+                </div>
+            `;
+            resBox.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetExam() {
+            document.getElementById('exam-result-container').classList.add('hidden');
+            renderExam();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* ================= التهيئة عند تحميل الصفحة ================= */
+        window.onload = function () {
+            renderBondSVG();
+            setConductivity('solid');
+            renderFlashcards();
+            setQuizLevel('easy');
+            renderExam();
+        };
+    </script>
+</body>
+</html>
